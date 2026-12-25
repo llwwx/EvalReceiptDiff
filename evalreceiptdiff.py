@@ -1,7 +1,7 @@
 """Reconcile declared aggregates with complete raw seed-level measurements."""
 
-from decimal import Decimal, ROUND_HALF_UP, localcontext
 from collections import defaultdict
+from decimal import ROUND_HALF_UP, Decimal, localcontext
 
 KEYS = ("method", "dataset", "split", "metric")
 
@@ -25,7 +25,42 @@ def dec(x):
     return v
 
 
+def _unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"duplicate JSON key: {key}")
+        obj[key] = value
+    return obj
+
+
+def _finite_number(token):
+    import math
+
+    value = float(token)
+    if not math.isfinite(value):
+        raise ValueError("nonfinite JSON number")
+    return value
+
+
+def _read_json(text):
+    import json
+
+    return json.loads(
+        text,
+        object_pairs_hook=_unique_object,
+        parse_constant=_finite_number,
+        parse_float=_finite_number,
+    )
+
+
 def audit(b):
+    if not isinstance(b, dict):
+        raise ValueError("JSON object required")
+    if not all(isinstance(b.get(k), list) for k in ("rows", "claims")) or not isinstance(
+        b.get("comparisons", []), list
+    ):
+        raise ValueError("rows, claims and optional comparisons must be lists")
     raw = defaultdict(dict)
     claims = b["claims"]
     for r in b["rows"]:
@@ -60,6 +95,7 @@ def audit(b):
                 or c["unit"] not in ("native", "percent")
             ):
                 raise ValueError("invalid rounding or unit")
+            declared = {name: dec(c[name]) for name in ("mean", "sd")}
             missing = sorted(set(seeds) - raw[k].keys())
             extra = sorted(raw[k].keys() - set(seeds))
             r = {
@@ -71,16 +107,14 @@ def audit(b):
             if missing or extra:
                 r["issues"].append("seed_set_mismatch")
             if not missing:
-                vals = [
-                    raw[k][s] * (100 if c["unit"] == "percent" else 1) for s in seeds
-                ]
+                vals = [raw[k][s] * (100 if c["unit"] == "percent" else 1) for s in seeds]
                 mean = sum(vals) / len(vals)
                 sd = (sum((v - mean) ** 2 for v in vals) / (len(vals) - 1)).sqrt()
                 q = Decimal(1).scaleb(-digits)
                 for name, value in [("mean", mean), ("sd", sd)]:
                     rounded = value.quantize(q, rounding=ROUND_HALF_UP)
                     r[name + "_computed"] = str(rounded)
-                    if dec(c[name]) != rounded:
+                    if declared[name] != rounded:
                         r["issues"].append(name + "_mismatch")
             out.append(r)
     comparisons = []
@@ -139,24 +173,34 @@ def audit(b):
     }
 
 
+__version__ = "0.2.1"
+
+
 def main(argv=None):
-    import argparse, json, sys
+    import argparse
+    import json
+    import sys
     from pathlib import Path
 
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--version", action="version", version=f"evalreceiptdiff {__version__}")
+    output = p.add_mutually_exclusive_group()
+    output.add_argument("--summary", action="store_true", help="Print a one-line verdict")
+    output.add_argument("--json", action="store_true", help="Print the full JSON report (default)")
     p.add_argument("bundle", type=Path)
     a = p.parse_args(argv)
     try:
         if a.bundle.stat().st_size > 16_000_000:
             raise ValueError("input exceeds 16 MB")
-        b = json.loads(
-            a.bundle.read_text(encoding="utf-8"),
-            parse_constant=lambda x: (_ for _ in ()).throw(
-                ValueError("nonfinite number")
-            ),
-        )
+        b = _read_json(a.bundle.read_text(encoding="utf-8"))
         r = audit(b)
-        print(json.dumps(r, indent=2, ensure_ascii=True, allow_nan=False))
+        if a.summary:
+            verdict = "PASS" if r["pass"] else "REVIEW"
+            print(
+                f"{verdict}  claims={len(r['results'])}  extra_seeds={sum(len(row['extra']) for row in r['results'])}  unclaimed={len(r['unclaimed_groups'])}"
+            )
+        else:
+            print(json.dumps(r, indent=2, ensure_ascii=True, allow_nan=False))
         return 0 if r["pass"] else 1
     except (
         ValueError,

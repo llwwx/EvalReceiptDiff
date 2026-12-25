@@ -1,5 +1,7 @@
-import unittest, json
+import json
+import unittest
 from pathlib import Path
+
 from evalreceiptdiff import audit
 
 

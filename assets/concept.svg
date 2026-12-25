@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" aria-labelledby="title desc">
+<title id="title">EvalReceiptDiff · Accuracy in percent · sample standard deviation</title>
+<desc id="desc">All declared runs / seeds  [1, 2, 3] / 82.00 ± 2.00 / extra = [] / Partial claim / seeds  [2, 3] / 83.00 ± 1.41 / extra = [1]</desc>
+<defs><linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101e35"/><stop offset="1" stop-color="#080f1e"/></linearGradient><radialGradient id="a"><stop stop-color="#f7c578" stop-opacity=".11"/><stop offset="1" stop-color="#f7c578" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="960" height="344" rx="18" fill="url(#base)" stroke="none"/>
+<rect x="330" y="0" width="630" height="344" rx="18" fill="url(#a)" stroke="none"/>
+<g xml:space="preserve">
+<text x="34" y="46" text-anchor="start" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="25" font-weight="700">Accuracy in percent · sample standard deviation</text>
+<rect x="30" y="70" width="439" height="248" rx="13" fill="#0e1d32" stroke="#28425e"/>
+<text x="52" y="106" text-anchor="start" fill="#68e9c0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="18" font-weight="680">All declared runs</text>
+<text x="52" y="143" text-anchor="start" fill="#adc0d5" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16.5" font-weight="500">seeds  [1, 2, 3]</text>
+<text x="52" y="257" text-anchor="start" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="24" font-weight="670">82.00 ± 2.00</text>
+<text x="52" y="293" text-anchor="start" fill="#68e9c0" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="540">extra = []</text>
+<rect x="53" y="170" width="124" height="37" rx="5" fill="#68e9c0" stroke="none"/>
+<text x="115" y="195" text-anchor="middle" fill="#0b1425" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="17" font-weight="680">.80</text>
+<rect x="184" y="165" width="124" height="42" rx="5" fill="#68e9c0" stroke="none"/>
+<text x="246" y="195" text-anchor="middle" fill="#0b1425" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="17" font-weight="680">.82</text>
+<rect x="315" y="160" width="124" height="47" rx="5" fill="#68e9c0" stroke="none"/>
+<text x="377" y="195" text-anchor="middle" fill="#0b1425" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="17" font-weight="680">.84</text>
+<rect x="491" y="70" width="439" height="248" rx="13" fill="#0e1d32" stroke="#28425e"/>
+<text x="513" y="106" text-anchor="start" fill="#ffae86" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="18" font-weight="680">Partial claim</text>
+<text x="513" y="143" text-anchor="start" fill="#adc0d5" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16.5" font-weight="500">seeds  [2, 3]</text>
+<text x="513" y="257" text-anchor="start" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="24" font-weight="670">83.00 ± 1.41</text>
+<text x="513" y="293" text-anchor="start" fill="#ffae86" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="540">extra = [1]</text>
+<rect x="514" y="170" width="124" height="37" rx="5" fill="#26394f" stroke="none"/>
+<text x="576" y="195" text-anchor="middle" fill="#adc0d5" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="17" font-weight="680">.80</text>
+<path d="M534 189h83" fill="none" stroke="#ffae86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="645" y="165" width="124" height="42" rx="5" fill="#ffae86" stroke="none"/>
+<text x="707" y="195" text-anchor="middle" fill="#0b1425" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="17" font-weight="680">.82</text>
+<rect x="776" y="160" width="124" height="47" rx="5" fill="#ffae86" stroke="none"/>
+<text x="838" y="195" text-anchor="middle" fill="#0b1425" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="17" font-weight="680">.84</text>
+</g>
+</svg>

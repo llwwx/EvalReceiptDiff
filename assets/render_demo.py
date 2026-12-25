@@ -2,14 +2,15 @@
 Run from any directory: python assets/render_demo.py (requires matplotlib).
 """
 
-from pathlib import Path
 import json
+from pathlib import Path
+
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, Rectangle, FancyArrowPatch
 import numpy as np
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -71,9 +72,7 @@ def box(x, y, w, h, bg=WHITE, edge=LINE):
 
 
 def layout(name, headline, subtitle, index):
-    fig.add_artist(
-        Rectangle((0, 0.986), 1, 0.014, transform=fig.transFigure, fc=TEAL, ec="none")
-    )
+    fig.add_artist(Rectangle((0, 0.986), 1, 0.014, transform=fig.transFigure, fc=TEAL, ec="none"))
     tx(0.051, 0.94, "AI RELIABILITY / " + name, 11, TEAL, "bold")
     tx(0.95, 0.94, index + "   •   V0.2.0", 10, MUTED, "bold", "right")
     tx(0.05, 0.862, headline, 29, INK, "bold")
@@ -125,9 +124,12 @@ def arrow(x1, y1, x2, y2, color=MUTED):
 
 
 def finish():
-    fig.savefig(ROOT / "assets" / "demo.svg", facecolor=BG)
-    svg = ROOT / "assets" / "demo.svg"
-    svg.write_text("\n".join(line.rstrip() for line in svg.read_text(encoding="utf-8").splitlines()) + "\n", encoding="utf-8")
+    fig.savefig(ROOT / "assets" / "fixture-chart.svg", facecolor=BG)
+    svg = ROOT / "assets" / "fixture-chart.svg"
+    svg.write_text(
+        "\n".join(line.rstrip() for line in svg.read_text(encoding="utf-8").splitlines()) + "\n",
+        encoding="utf-8",
+    )
     fig.savefig(ROOT / "assets" / "demo.png", dpi=180, facecolor=BG)
     plt.close(fig)
 

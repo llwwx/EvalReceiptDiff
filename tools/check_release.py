@@ -1,22 +1,32 @@
 """Install and exercise an unpacked repository's wheel outside its source directory."""
+
 import argparse
-from importlib.metadata import version
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import sysconfig
+from importlib.metadata import version
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = 'evalreceiptdiff'
-CASES = [['examples/safe.json'], ['examples/broken.json']]
+NAME = "evalreceiptdiff"
+CASES = [["examples/safe.json"], ["examples/broken.json"]]
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--install", action="store_true", help="Install the single wheel in dist/ into the current environment")
-    parser.add_argument("--no-deps", action="store_true", help="For an environment with dependencies already installed")
+    parser.add_argument(
+        "--install",
+        action="store_true",
+        help="Install the single wheel in dist/ into the current environment",
+    )
+    parser.add_argument(
+        "--no-deps",
+        action="store_true",
+        help="For an environment with dependencies already installed",
+    )
     args = parser.parse_args()
     if args.install:
         wheels = list((ROOT / "dist").glob("*.whl"))
@@ -35,11 +45,23 @@ def main():
     with TemporaryDirectory(prefix="release-cli-") as temp:
         for i, case in enumerate(CASES):
             arg = [str(ROOT / x) if x.startswith("examples/") else x for x in case]
-            result = subprocess.run([str(exe), *arg], cwd=temp, env=env, text=True, encoding="utf-8", capture_output=True)
+            result = subprocess.run(
+                [str(exe), *arg],
+                cwd=temp,
+                env=env,
+                text=True,
+                encoding="utf-8",
+                capture_output=True,
+            )
             expected = i % 2
-            if result.returncode != expected or json.loads(result.stdout)["pass"] != (expected == 0):
-                raise SystemExit(f"{NAME}: expected code {expected}, got {result.returncode}: {result.stderr}")
+            if result.returncode != expected or json.loads(result.stdout)["pass"] != (
+                expected == 0
+            ):
+                raise SystemExit(
+                    f"{NAME}: expected code {expected}, got {result.returncode}: {result.stderr}"
+                )
             print(f"{NAME}: {' '.join(case)} -> {expected}")
+
 
 if __name__ == "__main__":
     main()

@@ -1,4 +1,5 @@
 import unittest
+
 from evalreceiptdiff import audit
 
 
@@ -31,9 +32,7 @@ def f(direction="higher"):
     return {
         "rows": rows,
         "claims": claims,
-        "comparisons": [
-            {**k, "left": "A", "right": "B", "seeds": [0, 1], "direction": direction}
-        ],
+        "comparisons": [{**k, "left": "A", "right": "B", "seeds": [0, 1], "direction": direction}],
     }
 
 

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title desc">
+<title id="title">EvalReceiptDiff · 评估  /  种子明细</title>
+<desc id="desc">报告中的均值到底用了哪些运行？</desc>
+<defs><linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101e35"/><stop offset="1" stop-color="#080f1e"/></linearGradient><radialGradient id="a"><stop stop-color="#f7c578" stop-opacity=".11"/><stop offset="1" stop-color="#f7c578" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="960" height="280" rx="18" fill="url(#base)" stroke="none"/>
+<rect x="330" y="0" width="630" height="280" rx="18" fill="url(#a)" stroke="none"/>
+<g xml:space="preserve">
+<g transform="translate(43 39)">
+<path d="M1 18V8m6 10V3m6 15v-7m6 7V1" fill="none" stroke="#f7c578" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="79" y="56" text-anchor="start" fill="#f7c578" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="15" font-weight="680">评估  /  种子明细</text>
+<text x="40" y="126" text-anchor="start" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="48" font-weight="750">EvalReceiptDiff</text>
+<text x="42" y="166" text-anchor="start" fill="#adc0d5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="20" font-weight="500">报告中的均值到底用了哪些运行？</text>
+<rect x="42" y="207" width="84" height="32" rx="8" fill="#152843" stroke="#28425e"/>
+<text x="84.0" y="228" text-anchor="middle" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="14" font-weight="600">种子集合</text>
+<rect x="136" y="207" width="96" height="32" rx="8" fill="#152843" stroke="#28425e"/>
+<text x="184.0" y="228" text-anchor="middle" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="14" font-weight="600">样本标准差</text>
+<rect x="242" y="207" width="84" height="32" rx="8" fill="#152843" stroke="#28425e"/>
+<text x="284.0" y="228" text-anchor="middle" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="14" font-weight="600">配对差值</text>
+<rect x="553" y="27" width="380" height="226" rx="13" fill="#112239" stroke="#28425e"/>
+<circle cx="581" cy="57" r="5" fill="#f7c578"/>
+<text x="597" y="63" text-anchor="start" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="17" font-weight="620">漏报运行</text>
+<path d="M578 81h330" fill="none" stroke="#28425e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="578" y="145" text-anchor="start" fill="#f7c578" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="51" font-weight="700">1</text>
+<text x="580" y="175" text-anchor="start" fill="#adc0d5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="17" font-weight="500">个额外种子</text>
+<path d="M578 193h330" fill="none" stroke="#28425e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="580" y="229" text-anchor="start" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="15" font-weight="500">A / D</text>
+<text x="908" y="229" text-anchor="end" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="15" font-weight="500">test / accuracy</text>
+</g>
+</svg>

@@ -1,4 +1,4 @@
-include CHANGELOG.md
+include CHANGELOG.md README.zh-CN.md
 recursive-include examples *.json
 recursive-include assets *.png *.svg *.py
 recursive-include tests *.py
