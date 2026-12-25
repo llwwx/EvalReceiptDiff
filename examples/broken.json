@@ -1,0 +1,44 @@
+{
+  "rows": [
+    {
+      "method": "A",
+      "dataset": "D",
+      "split": "test",
+      "metric": "accuracy",
+      "seed": 1,
+      "value": ".80"
+    },
+    {
+      "method": "A",
+      "dataset": "D",
+      "split": "test",
+      "metric": "accuracy",
+      "seed": 2,
+      "value": ".82"
+    },
+    {
+      "method": "A",
+      "dataset": "D",
+      "split": "test",
+      "metric": "accuracy",
+      "seed": 3,
+      "value": ".84"
+    }
+  ],
+  "claims": [
+    {
+      "method": "A",
+      "dataset": "D",
+      "split": "test",
+      "metric": "accuracy",
+      "seeds": [
+        2,
+        3
+      ],
+      "unit": "percent",
+      "mean": "83.00",
+      "sd": "1.41",
+      "decimals": 2
+    }
+  ]
+}

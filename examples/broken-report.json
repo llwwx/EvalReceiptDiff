@@ -1,0 +1,24 @@
+{
+  "pass": false,
+  "comparisons": [],
+  "results": [
+    {
+      "group": {
+        "method": "A",
+        "dataset": "D",
+        "split": "test",
+        "metric": "accuracy"
+      },
+      "missing": [],
+      "extra": [
+        1
+      ],
+      "issues": [
+        "seed_set_mismatch"
+      ],
+      "mean_computed": "83.00",
+      "sd_computed": "1.41"
+    }
+  ],
+  "unclaimed_groups": []
+}

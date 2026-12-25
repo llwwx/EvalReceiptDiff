@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "evalreceiptdiff"
+version = "0.2.1"
+description = "Reconcile reported ML metrics against declared complete seed-level receipts"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "0BSD"
+license-files = ["LICENSE"]
+dependencies = []
+[project.scripts]
+evalreceiptdiff = "evalreceiptdiff:main"
+[tool.setuptools]
+py-modules = ["evalreceiptdiff"]

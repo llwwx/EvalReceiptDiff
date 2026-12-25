@@ -1,0 +1,6 @@
+include CHANGELOG.md
+recursive-include examples *.json
+recursive-include assets *.png *.svg *.py
+recursive-include tests *.py
+recursive-include tools *.py
+global-exclude *.pyc
